@@ -2,7 +2,7 @@
  "season": 5,
  "currentWeek": 11,
  "weeks": 11,
- "updated": "2026-11-22T20:17",
+ "updated": "2026-11-22T20:47",
  "brunches": {
   "1": {
    "date": "2026-09-13",
@@ -1514,9 +1514,9 @@
     "yellowCards": 0
    },
    "source": "photo",
-   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message",
+   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message; replaced with Sarah's clearer repost (same note, same counts)",
    "cards": [
-    "cards/s5/2026-1122-2013-0.jpg"
+    "cards/s5/2026-1122-2025-0.jpg"
    ]
   },
   {
@@ -1539,9 +1539,9 @@
     "yellowCards": 0
    },
    "source": "photo",
-   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message",
+   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message; replaced with Sarah's clearer repost (same note, same counts)",
    "cards": [
-    "cards/s5/2026-1122-2013-0.jpg"
+    "cards/s5/2026-1122-2025-0.jpg"
    ]
   },
   {
@@ -1564,9 +1564,9 @@
     "yellowCards": 0
    },
    "source": "photo",
-   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message",
+   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message; replaced with Sarah's clearer repost (same note, same counts)",
    "cards": [
-    "cards/s5/2026-1122-2013-0.jpg"
+    "cards/s5/2026-1122-2025-0.jpg"
    ]
   }
  ]
