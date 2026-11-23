@@ -1,8 +1,8 @@
 {
  "season": 5,
- "currentWeek": 10,
+ "currentWeek": 11,
  "weeks": 11,
- "updated": "2026-11-16T23:49",
+ "updated": "2026-11-22T20:17",
  "brunches": {
   "1": {
    "date": "2026-09-13",
@@ -75,6 +75,13 @@
    "multiplier": 1,
    "hosts": [
     "sarah"
+   ]
+  },
+  "11": {
+   "date": "2026-11-22",
+   "multiplier": 1,
+   "hosts": [
+    "whitney-t"
    ]
   }
  },
@@ -1485,6 +1492,81 @@
    "notes": "tapped out",
    "cards": [
     "cards/s5/2026-1115-1842-0.jpg"
+   ]
+  },
+  {
+   "week": 11,
+   "player": "alec-l",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 7,
+    "shots": 0,
+    "shotsBought": 0,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 2,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message",
+   "cards": [
+    "cards/s5/2026-1122-2013-0.jpg"
+   ]
+  },
+  {
+   "week": 11,
+   "player": "sarah",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 13,
+    "shots": 0,
+    "shotsBought": 0,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 2,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message",
+   "cards": [
+    "cards/s5/2026-1122-2013-0.jpg"
+   ]
+  },
+  {
+   "week": 11,
+   "player": "whitney-t",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": true,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 13,
+    "shots": 0,
+    "shotsBought": 0,
+    "dishes": 2,
+    "sharkWeeks": 0,
+    "bars": 2,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message",
+   "cards": [
+    "cards/s5/2026-1122-2013-0.jpg"
    ]
   }
  ]
