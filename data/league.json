@@ -1,8 +1,8 @@
 {
  "season": 5,
- "currentWeek": 11,
- "weeks": 11,
- "updated": "2026-11-22T20:47",
+ "currentWeek": 12,
+ "weeks": 12,
+ "updated": "2026-12-06T18:17",
  "brunches": {
   "1": {
    "date": "2026-09-13",
@@ -83,6 +83,15 @@
    "hosts": [
     "whitney-t"
    ]
+  },
+  "12": {
+   "date": "2026-12-06",
+   "multiplier": 1,
+   "hosts": [
+    "sarah",
+    "chad"
+   ],
+   "finale": true
   }
  },
  "players": {
@@ -154,6 +163,12 @@
   },
   "drew-z": {
    "name": "Drew Z."
+  },
+  "daksh": {
+   "name": "Daksh"
+  },
+  "makaya": {
+   "name": "Makaya"
   }
  },
  "scores": [
@@ -646,6 +661,56 @@
   },
   {
    "week": 4,
+   "player": "alec-l",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 5,
+    "shots": 1,
+    "shotsBought": 0,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 1,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "drinks read as one crossed group of 5, could be 6; week 4 per Bee's caption; tapped out",
+   "cards": [
+    "cards/s5/2026-1206-1806-0.jpg"
+   ]
+  },
+  {
+   "week": 4,
+   "player": "brittany",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 1,
+    "drinks": 9,
+    "shots": 3,
+    "shotsBought": 4,
+    "dishes": 2,
+    "sharkWeeks": 0,
+    "bars": 2,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "'+ Makaya' on card counted as 1 referral; last drink tallies close together, about 9; week 4 per Bee's caption; tapped out",
+   "cards": [
+    "cards/s5/2026-1206-1806-1.jpg"
+   ]
+  },
+  {
+   "week": 4,
    "player": "chad",
    "counts": {
     "attended": false,
@@ -665,6 +730,106 @@
    },
    "source": "manual",
    "notes": "organizer only (sent the Oct 2 Partiful); no card yet"
+  },
+  {
+   "week": 4,
+   "player": "daksh",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 5,
+    "shots": 2,
+    "shotsBought": 4,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 1,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "new player, brought by Hunter; last name unknown; week 4 per Bee's caption; tapped out",
+   "cards": [
+    "cards/s5/2026-1206-1806-1.jpg"
+   ]
+  },
+  {
+   "week": 4,
+   "player": "hunter-h",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 1,
+    "drinks": 7,
+    "shots": 1,
+    "shotsBought": 0,
+    "dishes": 2,
+    "sharkWeeks": 0,
+    "bars": 1,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "'Friend brought x1 Daksh' counted as 1 referral; week 4 per Bee's caption; tapped out",
+   "cards": [
+    "cards/s5/2026-1206-1806-2.jpg"
+   ]
+  },
+  {
+   "week": 4,
+   "player": "makaya",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 7,
+    "shots": 1,
+    "shotsBought": 0,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 2,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "new player, brought by Brittany; last name unknown; 1 shot counted, scribbled-out mark next to it not counted; week 4 per Bee's caption",
+   "cards": [
+    "cards/s5/2026-1206-1806-2.jpg"
+   ]
+  },
+  {
+   "week": 4,
+   "player": "whitney-t",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 9,
+    "shots": 3,
+    "shotsBought": 1,
+    "dishes": 2,
+    "sharkWeeks": 0,
+    "bars": 2,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "dishes listed: quesadilla, queso dip; week 4 per Bee's caption; tapped out",
+   "cards": [
+    "cards/s5/2026-1206-1806-0.jpg"
+   ]
   },
   {
    "week": 5,
