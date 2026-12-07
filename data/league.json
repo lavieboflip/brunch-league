@@ -2,7 +2,7 @@
  "season": 5,
  "currentWeek": 12,
  "weeks": 12,
- "updated": "2026-12-06T18:17",
+ "updated": "2026-12-06T21:17",
  "brunches": {
   "1": {
    "date": "2026-09-13",
@@ -1732,6 +1732,56 @@
    "notes": "typed phone note, not paper card; each 1 read as one tally per Whitney's message; replaced with Sarah's clearer repost (same note, same counts)",
    "cards": [
     "cards/s5/2026-1122-2025-0.jpg"
+   ]
+  },
+  {
+   "week": 12,
+   "player": "david-k",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 15,
+    "shots": 5,
+    "shotsBought": 5,
+    "dishes": 1,
+    "sharkWeeks": 3,
+    "bars": 3,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "tapped out; 'L' written in the corner, meaning unclear, not counted as Late; second drinks group read as 5",
+   "cards": [
+    "cards/s5/2026-1206-2104-0.jpg"
+   ]
+  },
+  {
+   "week": 12,
+   "player": "whitney-t",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 12,
+    "shots": 6,
+    "shotsBought": 5,
+    "dishes": 2,
+    "sharkWeeks": 0,
+    "bars": 3,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "tapped out",
+   "cards": [
+    "cards/s5/2026-1206-2104-0.jpg"
    ]
   }
  ]
