@@ -2,7 +2,7 @@
  "season": 5,
  "currentWeek": 12,
  "weeks": 12,
- "updated": "2026-12-06T21:17",
+ "updated": "2026-12-07T09:47",
  "brunches": {
   "1": {
    "date": "2026-09-13",
@@ -169,6 +169,9 @@
   },
   "makaya": {
    "name": "Makaya"
+  },
+  "monique": {
+   "name": "Monique"
   }
  },
  "scores": [
@@ -1736,6 +1739,31 @@
   },
   {
    "week": 12,
+   "player": "alec-l",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 8,
+    "shots": 1,
+    "shotsBought": 0,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 2,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "tapped out",
+   "cards": [
+    "cards/s5/2026-1207-0941-2.jpg"
+   ]
+  },
+  {
+   "week": 12,
    "player": "david-k",
    "counts": {
     "attended": true,
@@ -1757,6 +1785,106 @@
    "notes": "tapped out; 'L' written in the corner, meaning unclear, not counted as Late; second drinks group read as 5",
    "cards": [
     "cards/s5/2026-1206-2104-0.jpg"
+   ]
+  },
+  {
+   "week": 12,
+   "player": "hunter-h",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 8,
+    "shots": 0,
+    "shotsBought": 0,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 1,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "3 loose marks above Shots (Bought) read as drinks; tapped out",
+   "cards": [
+    "cards/s5/2026-1207-0941-2.jpg"
+   ]
+  },
+  {
+   "week": 12,
+   "player": "monique",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 6,
+    "shots": 0,
+    "shotsBought": 0,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 1,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "new player, last name unknown; last drink mark looks like a doubled stroke, read as 1 (6 drinks, could be 7); tapped out",
+   "cards": [
+    "cards/s5/2026-1207-0941-1.jpg"
+   ]
+  },
+  {
+   "week": 12,
+   "player": "sarah",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": true,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 2,
+    "drinks": 15,
+    "shots": 5,
+    "shotsBought": 1,
+    "dishes": 3,
+    "sharkWeeks": 0,
+    "bars": 3,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "'+2 ppl' on card counted as 2 referrals; tapped out",
+   "cards": [
+    "cards/s5/2026-1207-0941-1.jpg"
+   ]
+  },
+  {
+   "week": 12,
+   "player": "simara-m",
+   "counts": {
+    "attended": true,
+    "rsvpOnTime": true,
+    "organized": false,
+    "late": false,
+    "holyGrail": false,
+    "kickedOut": false,
+    "referrals": 0,
+    "drinks": 4,
+    "shots": 1,
+    "shotsBought": 0,
+    "dishes": 1,
+    "sharkWeeks": 0,
+    "bars": 2,
+    "yellowCards": 0
+   },
+   "source": "photo",
+   "notes": "tapped out",
+   "cards": [
+    "cards/s5/2026-1207-0941-0.jpg"
    ]
   },
   {
