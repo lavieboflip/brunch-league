@@ -258,8 +258,20 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
           <ol class="rule-notes">
             <li>Brunch ends at midnight, or when fewer than 3 people are still together at a bar.</li>
             <li>Events like birthdays or a volo player party are exceptions.</li>
-            <li>The playoff finale is worth more points.</li>
           </ol>
+        </div>
+        <div class="rule-block">
+          <h3>Season finale</h3>
+          <p class="sub">These are worth more at the finale. Everything else scores as usual.</p>
+          <ul class="rule-list">
+            <li><span class="what">Show up</span><span class="pts-pill">+12</span></li>
+            <li><span class="what">RSVP yes by the deadline<small>and arrive on time</small></span><span class="pts-pill">+8</span></li>
+            <li><span class="what">Drink<small>any non-shot drink</small></span><span class="pts-pill">+2</span></li>
+            <li><span class="what">First dish</span><span class="pts-pill">+8</span></li>
+            <li><span class="what">Each extra dish</span><span class="pts-pill">+2</span></li>
+            <li><span class="what">Shark Week</span><span class="pts-pill">+3</span></li>
+            <li><span class="what">Each bar after brunch</span><span class="pts-pill">+3</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -288,27 +300,32 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
   const plural = (label, count) => count === 1 ? (ONE[label] || label) : label === "referral" ? "referrals" : label;
   const n = v => Math.max(0, Math.round(Number(v) || 0));
 
+  // Point values. A week can override some of them in league.json (brunches[week].points), e.g. the finale.
+  const POINTS = { attended: 8, rsvp: 5, organized: 10, referral: 10, drink: 1, shot: 2, shotBought: 1,
+    firstDish: 5, extraDish: 1, sharkWeek: 2, holyGrail: 15, bar: 2, kickedOut: -50 };
+  const weekPoints = wk => ({ ...POINTS, ...(data.brunches[wk]?.points || {}) });
+
   // One line per scoring rule: [what, how it was counted, points]. basePoints is their sum.
-  function tallyLines(c) {
+  function tallyLines(c, P = POINTS) {
     const L = [], each = (k, label, per) => { const v = n(c[k]); if (v) L.push([label, `${v} × ${per}`, v * per]); };
-    if (c.attended) L.push(c.late ? ["Showed up", "30+ min late: no attendance or RSVP points", 0] : ["Showed up", "", 8]);
-    if (c.rsvpOnTime && !c.late) L.push(["RSVP'd yes by the deadline", "", 5]);
-    if (c.organized) L.push(["Organized the brunch", "sent the Partiful", 10]);
-    each("referrals", "Referrals", 10);
-    each("drinks", "Drinks", 1);
-    each("shots", "Shots", 2);
+    if (c.attended) L.push(c.late ? ["Showed up", "30+ min late: no attendance or RSVP points", 0] : ["Showed up", "", P.attended]);
+    if (c.rsvpOnTime && !c.late) L.push(["RSVP'd yes by the deadline", "", P.rsvp]);
+    if (c.organized) L.push(["Organized the brunch", "sent the Partiful", P.organized]);
+    each("referrals", "Referrals", P.referral);
+    each("drinks", "Drinks", P.drink);
+    each("shots", "Shots", P.shot);
     const bought = n(c.shotsBought);
-    if (bought) L.push(["Shots bought for others", bought > 5 ? `${bought}, max 5 count` : `${bought} × 1`, Math.min(bought, 5)]);
+    if (bought) L.push(["Shots bought for others", bought > 5 ? `${bought}, max 5 count` : `${bought} × ${P.shotBought}`, Math.min(bought, 5) * P.shotBought]);
     const dishes = n(c.dishes);
-    if (dishes) L.push(["Dishes", dishes === 1 ? "first dish" : `first dish 5 + ${dishes - 1} extra × 1`, 5 + dishes - 1]);
-    each("sharkWeeks", "Shark Weeks", 2);
-    if (c.holyGrail) L.push(["Holy Grail", "", 15]);
-    each("bars", "Bars after brunch", 2);
+    if (dishes) L.push(["Dishes", dishes === 1 ? "first dish" : `first dish ${P.firstDish} + ${dishes - 1} extra × ${P.extraDish}`, P.firstDish + (dishes - 1) * P.extraDish]);
+    each("sharkWeeks", "Shark Weeks", P.sharkWeek);
+    if (c.holyGrail) L.push(["Holy Grail", "", P.holyGrail]);
+    each("bars", "Bars after brunch", P.bar);
     if (n(c.yellowCards)) L.push(["Yellow cards", `${n(c.yellowCards)} (every 2nd is a red card)`, 0]);
-    if (c.kickedOut) L.push(["Kicked out of a bar", "", -50]);
+    if (c.kickedOut) L.push(["Kicked out of a bar", "", P.kickedOut]);
     return L;
   }
-  const basePoints = c => tallyLines(c).reduce((t, l) => t + l[2], 0);
+  const basePoints = (c, P) => tallyLines(c, P).reduce((t, l) => t + l[2], 0);
   const fmt = x => (Math.round(x * 10) / 10).toLocaleString(undefined, { maximumFractionDigits: 1 });
 
   let data = null, tab = "standings", week = null;
@@ -328,7 +345,7 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
     const rows = data.scores.filter(s => s.player === pid).sort((a, b) => a.week - b.week);
     let yellows = 0, halfWeek = null, reds = 0;
     const weeks = rows.map(s => {
-      const c = s.counts, mult = Number(data.brunches[s.week]?.multiplier) || 1, base = basePoints(c);
+      const c = s.counts, mult = Number(data.brunches[s.week]?.multiplier) || 1, base = basePoints(c, weekPoints(s.week));
       let pts = base * mult; const notes = [], adj = [];
       if (mult !== 1) { notes.push("×" + mult + " finale"); adj.push([`Finale ×${mult}`, `${fmt(base)} × ${mult}`, pts - base]); }
       if (halfWeek === s.week) { notes.push("half points (red card)"); adj.push(["Half points", "red card the week before", -pts / 2]); pts /= 2; }
@@ -462,7 +479,7 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
     if (!w) return;
     const date = data.brunches[wk]?.date;
     const cards = (w.s.cards || []).filter(safeSrc);
-    const lines = tallyLines(w.c);
+    const lines = tallyLines(w.c, weekPoints(wk));
     showDetail(data.players[pid].name,
       `Season ${data.season} · Week ${wk}` + (date ? " · " + new Date(date + "T12:00").toLocaleDateString(undefined, { month: "long", day: "numeric" }) : ""),
       cards.length ? photos(cards, `${data.players[pid].name}'s week ${wk} scorecard`)

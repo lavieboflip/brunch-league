@@ -91,7 +91,16 @@
     "sarah",
     "chad"
    ],
-   "finale": true
+   "finale": true,
+   "points": {
+    "attended": 12,
+    "rsvp": 8,
+    "drink": 2,
+    "firstDish": 8,
+    "extraDish": 2,
+    "sharkWeek": 3,
+    "bar": 3
+   }
   }
  },
  "players": {
