@@ -1778,7 +1778,7 @@
     "attended": true,
     "rsvpOnTime": true,
     "organized": false,
-    "late": false,
+    "late": true,
     "holyGrail": false,
     "kickedOut": false,
     "referrals": 0,
@@ -1791,7 +1791,7 @@
     "yellowCards": 0
    },
    "source": "photo",
-   "notes": "tapped out; 'L' written in the corner, meaning unclear, not counted as Late; second drinks group read as 5",
+   "notes": "tapped out; 'L' on card = 30+ min late (David's ruling); second drinks group read as 5",
    "cards": [
     "cards/s5/2026-1206-2104-0.jpg"
    ]
