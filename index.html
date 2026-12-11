@@ -153,6 +153,25 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
 .tally tr.adj td { color: var(--red); }
 .tally tr.total td { border-bottom: 0; border-top: 2px solid var(--ink); font: 900 22px/1.1 var(--display); padding-top: 10px; }
 
+.find { display: flex; gap: 8px; align-items: center; }
+.find input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: inherit; background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 14px; }
+.find input:focus { border-color: var(--mimosa); outline: none; }
+.board-row.pinned { background: var(--mimosa-soft); border-radius: 8px; border-bottom: 0; margin-bottom: 6px; }
+.pin-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mimosa); }
+.name-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+button.pname { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+button.pname:hover { text-decoration-color: var(--mimosa); }
+.pin { flex: none; border: 0; background: none; cursor: pointer; font-size: 17px; line-height: 1; padding: 2px 4px; color: var(--muted); }
+.pin[aria-pressed="true"] { color: var(--mimosa); }
+.recap-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; }
+.stat .k { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.stat .v { font: 900 26px/1 var(--display); }
+.stat .why { font-size: 12px; color: var(--muted); }
+.pin-btn { justify-self: start; border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+.pin-btn[aria-pressed="true"] { background: var(--mimosa-soft); border-color: var(--mimosa); }
+.tally td.pts.best { color: var(--mimosa); }
+
 @media (max-width: 520px) {
   .board-head, .board-row { grid-template-columns: 1.8em minmax(0, 1fr) 4.2em; }
   .season-h, .season { display: none; }
@@ -180,8 +199,9 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
     <div class="awards" id="awards"></div>
     <div class="panel">
       <div class="row spread"><h2>Standings</h2><span class="sub" style="font-size:13px">Ranked by your best 3 brunches</span></div>
+      <div class="find"><input id="find" type="search" placeholder="Find your name" aria-label="Find a player" autocomplete="off"></div>
       <div id="board"><p class="empty">Loading standings…</p></div>
-      <p class="hint">Tap a week to see that scorecard and the full points tally.</p>
+      <p class="hint">Tap ☆ to pin your name to the top on this phone. Tap a name for that player's recap across every season, or a week for that scorecard.</p>
       <p class="sub" style="font-size:13px">Scores update automatically when scorecards are posted in the GroupMe. Spot a mistake? Tell Dave.</p>
     </div>
   </section>
@@ -328,7 +348,19 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
   const basePoints = (c, P) => tallyLines(c, P).reduce((t, l) => t + l[2], 0);
   const fmt = x => (Math.round(x * 10) / 10).toLocaleString(undefined, { maximumFractionDigits: 1 });
 
-  let data = null, tab = "standings", week = null;
+  let data = null, hist = null, tab = "standings", week = null;
+  // The pinned player is remembered on this device only (localStorage, never sent anywhere).
+  const PIN_KEY = "brunch-league-pin";
+  let pinned = null;
+  try { pinned = localStorage.getItem(PIN_KEY); } catch (e) {}
+  function setPin(name) {
+    pinned = pinned === name ? null : name;
+    try { pinned ? localStorage.setItem(PIN_KEY, pinned) : localStorage.removeItem(PIN_KEY); } catch (e) {}
+    if (data) renderStandings();
+  }
+  const pinButton = name => h("button", { class: "pin", "aria-pressed": String(pinned === name),
+    "aria-label": pinned === name ? `Unpin ${name}` : `Pin ${name} to the top`, title: pinned === name ? "Unpin" : "Pin to the top",
+    onclick: e => { e.stopPropagation(); setPin(name); if ($("detail").open && $("detailTitle").textContent === name) openRecap(name); } }, pinned === name ? "★" : "☆");
   const $ = id => document.getElementById(id);
   function h(tag, attrs = {}, ...kids) {
     const el = document.createElement(tag);
@@ -381,22 +413,113 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
     const board = $("board");
     if (!table.length) { board.replaceChildren(h("p", { class: "empty", text: "No scores yet." })); return; }
     let rank = 0, prev = null;
-    board.replaceChildren(
+    table.forEach((r, i) => { if (r.s.top3 !== prev) rank = i + 1; prev = r.s.top3; r.rank = rank; });
+    const row = (r, extra = "") => h("div", { class: "board-row" + (r.rank === 1 ? " first" : "") + extra },
+      h("span", { class: "rank num", text: r.rank }),
+      h("div", { style: "min-width:0;display:grid;gap:2px" },
+        extra ? h("span", { class: "pin-label", text: "Pinned" }) : null,
+        h("div", { class: "name-line" }, h("button", { class: "pname", onclick: () => openRecap(r.name), "aria-label": `${r.name}: season recap` }, r.name), pinButton(r.name)),
+        h("div", { class: "pmeta" },
+          h("span", { text: `${r.s.weeks.length} brunch${r.s.weeks.length === 1 ? "" : "es"}` }),
+          r.s.yellowsOpen ? h("span", {}, h("span", { class: "card-chip y" }), " 1 yellow") : null,
+          r.s.reds ? h("span", {}, h("span", { class: "card-chip r" }), ` ${r.s.reds} red`) : null,
+          h("span", { class: "weeks-strip" }, r.s.weeks.map(w => h("button", { class: "wk num" + (r.s.best.has(w.week) ? " best" : ""),
+            "aria-label": `${r.name}, week ${w.week}: ${fmt(w.pts)} points. Show scorecard`, onclick: () => openDetail(r.id, w.week) }, `W${w.week} ${fmt(w.pts)}`))))),
+      h("span", { class: "top3 num", text: fmt(r.s.top3) }),
+      h("span", { class: "season num", text: fmt(r.s.total) }));
+    const q = ($("find").value || "").trim().toLowerCase();
+    const shown = q ? table.filter(r => r.name.toLowerCase().includes(q)) : table;
+    const pin = !q && table.find(r => r.name === pinned);
+    // Past players who match the search but haven't played this season still get a recap link.
+    const pastOnly = q ? allPastNames().filter(nm => nm.toLowerCase().includes(q) && !table.some(r => r.name === nm)) : [];
+    board.replaceChildren(...[
+      pin ? row(pin, " pinned") : null,
       h("div", { class: "board-head" }, h("span", { text: "#" }), h("span", { text: "Player" }), h("span", { class: "r", text: "Best 3" }), h("span", { class: "r season-h", text: "Season" })),
-      ...table.map((r, i) => {
-        if (r.s.top3 !== prev) rank = i + 1; prev = r.s.top3;
-        return h("div", { class: "board-row" + (rank === 1 ? " first" : "") },
-          h("span", { class: "rank num", text: rank }),
-          h("div", { style: "min-width:0;display:grid;gap:2px" }, h("span", { class: "pname", text: r.name }),
-            h("div", { class: "pmeta" },
-              h("span", { text: `${r.s.weeks.length} brunch${r.s.weeks.length === 1 ? "" : "es"}` }),
-              r.s.yellowsOpen ? h("span", {}, h("span", { class: "card-chip y" }), " 1 yellow") : null,
-              r.s.reds ? h("span", {}, h("span", { class: "card-chip r" }), ` ${r.s.reds} red`) : null,
-              h("span", { class: "weeks-strip" }, r.s.weeks.map(w => h("button", { class: "wk num" + (r.s.best.has(w.week) ? " best" : ""),
-                "aria-label": `${r.name}, week ${w.week}: ${fmt(w.pts)} points. Show scorecard`, onclick: () => openDetail(r.id, w.week) }, `W${w.week} ${fmt(w.pts)}`))))),
-          h("span", { class: "top3 num", text: fmt(r.s.top3) }),
-          h("span", { class: "season num", text: fmt(r.s.total) }));
-      }));
+      ...shown.map(r => row(r)),
+      ...pastOnly.map(nm => h("div", { class: "board-row" }, h("span"),
+        h("div", { style: "min-width:0;display:grid;gap:2px" },
+          h("div", { class: "name-line" }, h("button", { class: "pname", onclick: () => openRecap(nm) }, nm), pinButton(nm)),
+          h("span", { class: "pmeta", text: "No brunches this season. Tap for past seasons." })))),
+      !shown.length && !pastOnly.length ? h("p", { class: "empty", text: `No one named "${$("find").value.trim()}".` }) : null].filter(Boolean));
+  }
+
+  // ---- Player recap: every season, best weeks, titles ----
+  const cleanName = x => String(x || "").replace(/\s*\(.*\)\s*$/, "").trim();
+  function allPastNames() {
+    const names = new Set();
+    for (const s of hist?.seasons || []) {
+      for (const k of ["final", "before"]) for (const r of s[k] || []) names.add(r.name);
+      for (const w of s.weeks || []) { for (const r of w.results || []) names.add(r.name); for (const c of w.cards || []) c.names.forEach(x => names.add(x)); }
+    }
+    return [...names].sort((a, b) => a.localeCompare(b));
+  }
+  const ordinal = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
+
+  function pastSeasonFor(s, name) {
+    const fi = s.final.findIndex(r => r.name === name);
+    const bi = (s.before || []).findIndex(r => r.name === name);
+    const weeks = [];
+    for (const w of s.weeks || []) {
+      const res = (w.results || []).find(r => r.name === name);
+      const onCard = (w.cards || []).some(c => c.names.includes(name));
+      if (res || onCard) weeks.push({ label: weekName(w.week), pts: res ? res.pts : null });
+    }
+    const weekWins = (s.weeks || []).filter(w => cleanName(w.winner) === name).length;
+    if (fi < 0 && bi < 0 && !weeks.length && !weekWins) return null;
+    let finish = "Played", pts = null;
+    if (fi >= 0) {
+      const withPts = s.final.some(r => r.pts != null);
+      pts = s.final[fi].pts;
+      const place = withPts ? s.final.filter(r => (r.pts ?? -Infinity) > (pts ?? -Infinity)).length + 1 : fi + 1;
+      finish = s.champion === name ? "Champion" : ordinal(place);
+    } else if (bi >= 0) { pts = s.before[bi].pts; finish = `${ordinal(bi + 1)} before finale`; }
+    return { season: s.season, dates: s.dates, finish, pts, weeks, weekWins, champ: s.champion === name };
+  }
+
+  function openRecap(name) {
+    const rows = [];
+    const pid = data && Object.keys(data.players).find(id => data.players[id].name === name);
+    let cur = null;
+    if (pid) {
+      const s = season(pid);
+      if (s.weeks.length) {
+        const table = Object.keys(data.players).map(id => season(id)).filter(x => x.weeks.length).sort((a, b) => b.top3 - a.top3 || b.total - a.total);
+        const place = table.filter(x => x.top3 > s.top3).length + 1;
+        cur = { s, place, of: table.length };
+        rows.push({ season: data.season, finish: `${ordinal(place)} of ${table.length}` + (data.brunches[data.currentWeek]?.finale ? "" : " so far"), pts: s.top3, brunches: s.weeks.length, current: true });
+      }
+    }
+    const past = (hist?.seasons || []).map(s => pastSeasonFor(s, name)).filter(Boolean).sort((a, b) => b.season - a.season);
+    past.forEach(p => rows.push({ season: p.season, finish: p.finish, pts: p.pts, brunches: p.weeks.length }));
+
+    const allWeeks = [
+      ...(cur ? cur.s.weeks.map(w => ({ where: `S${data.season} W${w.week}`, pts: w.pts, open: () => openDetail(pid, w.week) })) : []),
+      ...past.flatMap(p => p.weeks.filter(w => w.pts != null).map(w => ({ where: `S${p.season} ${w.label.replace(/^Week /, "W")}`, pts: w.pts }))),
+    ].sort((a, b) => b.pts - a.pts);
+    const titles = past.filter(p => p.champ).map(p => p.season);
+    const weekWins = past.reduce((t, p) => t + p.weekWins, 0);
+    const brunches = rows.reduce((t, r) => t + (r.brunches || 0), 0);
+    const best = allWeeks[0];
+
+    const stat = (k, v, why) => h("div", { class: "stat" }, h("span", { class: "k", text: k }), h("span", { class: "v num", text: v }), why ? h("span", { class: "why", text: why }) : null);
+    showDetail(name, rows.length ? `${rows.length} season${rows.length === 1 ? "" : "s"} in the league` : "No league history yet",
+      h("button", { class: "pin-btn", "aria-pressed": String(pinned === name), onclick: () => { setPin(name); openRecap(name); } },
+        pinned === name ? "★ Pinned to the top · tap to unpin" : "☆ This is me: pin to the top"),
+      h("div", { class: "recap-stats" },
+        cur ? stat(`Season ${data.season}`, ordinal(cur.place), `${fmt(cur.s.top3)} pts in best 3`) : null,
+        stat("Championships", String(titles.length), titles.length ? "Season " + titles.join(", ") : null),
+        stat("Best week", best ? fmt(best.pts) : "—", best ? best.where : "No points posted yet"),
+        stat("Brunches", String(brunches), "on record" + (weekWins ? ` · ${weekWins} weekly win${weekWins === 1 ? "" : "s"}` : ""))),
+      rows.length ? h("h3", { class: "past-h", text: "Season by season" }) : null,
+      rows.length ? h("table", { class: "tally" }, h("tbody", {}, rows.map(r => h("tr", {},
+        h("td", { text: `Season ${r.season}` + (r.current ? " (now)" : "") }),
+        h("td", { class: "how", text: r.finish + (r.brunches ? ` · ${r.brunches} brunch${r.brunches === 1 ? "" : "es"}` : "") }),
+        h("td", { class: "pts num", text: r.pts == null ? "—" : fmt(r.pts) }))))) : null,
+      allWeeks.length ? h("h3", { class: "past-h", text: "Best weeks" }) : null,
+      allWeeks.length ? h("table", { class: "tally" }, h("tbody", {}, allWeeks.slice(0, 5).map((w, i) => h("tr", w.open ? { style: "cursor:pointer", onclick: w.open } : {},
+        h("td", { text: w.where }), h("td", { class: "how", text: w.open ? "tap for scorecard" : "" }),
+        h("td", { class: "pts num" + (i === 0 ? " best" : ""), text: fmt(w.pts) }))))) : null,
+      h("p", { class: "hint", text: "Past seasons show the points Chad posted. Some weeks and final totals weren't posted, so they're missing until his spreadsheets are added." }));
   }
 
   function renderWeeks() {
@@ -455,10 +578,13 @@ dialog.detail::backdrop { background: rgba(10, 20, 14, .6); }
     try {
       const r = await fetch("data/history.json?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
-      renderPast(await r.json());
+      hist = await r.json();
+      renderPast(hist);
+      if (data) renderStandings();
     } catch (e) { $("pastList").replaceChildren(h("p", { class: "empty", text: "Couldn't load past seasons. Refresh to try again." })); }
   }
   loadPast();
+  $("find").addEventListener("input", () => { if (data) renderStandings(); });
 
   const safeSrc = src => /^cards\/[\w\/-]+\.jpg$/.test(src);
   const photos = (srcs, alt) => h("div", { class: "card-photos" }, srcs.map((src, i) => h("a", { href: src, target: "_blank", rel: "noopener" },
