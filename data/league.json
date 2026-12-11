@@ -2,7 +2,7 @@
  "season": 5,
  "currentWeek": 12,
  "weeks": 12,
- "updated": "2026-12-07T10:47",
+ "updated": "2026-12-11T18:33",
  "brunches": {
   "1": {
    "date": "2026-09-13",
@@ -29,7 +29,8 @@
    "date": "2026-10-04",
    "multiplier": 1,
    "hosts": [
-    "chad"
+    "chad",
+    "bee"
    ]
   },
   "5": {
